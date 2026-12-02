@@ -1,27 +1,20 @@
 <?php
-/**
- * Halaman Kontak Pengurus Perlengkapan & Humas MAKOPALA
- * Path: kontak.php
- *
- * Catatan: Nomor telepon di-hardcode manual di bawah (tidak ambil dari tabel pengaturan).
- */
 
 session_start();
 require_once 'config/koneksi.php';
 
 // ============================================================
 // KONFIGURASI KONTAK (EDIT MANUAL DI SINI)
-// Format bebas: boleh pakai 08..., 628..., spasi, atau strip.
 // ============================================================
 $kontak = [
     'koord' => [
-        'nama'  => 'Asbak',            // ganti sesuai nama Koordinator
-        'nta'   => 'MKP.44-632-SP',            // ganti sesuai NTA
+        'nama'  => 'Asbak',       
+        'nta'   => 'MKP.44-632-SP',           
         'label' => 'Koord. Perlengkapan',
         'badge' => 'Utama',
         'warna' => 'blue',
         'desk'  => 'Bertanggung jawab atas persetujuan (ACC) peminjaman alat, pengecekan kondisi fisik, dan serah terima di sekretariat.',
-        'hp'    => '087872581011',             // <-- NOMOR KOORDINATOR
+        'hp'    => '087872581011',            
     ],
     'anggota' => [
         'nama'  => 'Staf Divisi Logistik',
@@ -30,7 +23,7 @@ $kontak = [
         'badge' => 'Operasional',
         'warna' => 'emerald',
         'desk'  => 'Kontak alternatif untuk menanyakan ketersediaan stok harian, jadwal piket sekretariat, dan pengembalian alat.',
-        'hp'    => '08989868438',              // <-- NOMOR ANGGOTA
+        'hp'    => '08989868438',              
     ],
     'humas' => [
         'nama'  => 'Hubungan Masyarakat',
@@ -39,7 +32,7 @@ $kontak = [
         'badge' => 'Eksternal',
         'warna' => 'amber',
         'desk'  => 'Layanan informasi dan administrasi surat-menyurat khusus untuk organisasi luar, Mapala tamu, atau peminjam umum.',
-        'hp'    => '087872581011',             // <-- NOMOR HUMAS
+        'hp'    => '087872581011',            
     ],
 ];
 

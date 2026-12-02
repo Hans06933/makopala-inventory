@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Halaman Autentikasi User (Login & Registrasi)
@@ -503,6 +502,9 @@ function e($value)
     <title><?= $mode === 'login' ? 'Login' : 'Daftar' ?> - MAKOPALA UBL</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tambahan FontAwesome untuk Ikon Mata -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         body {
@@ -661,7 +663,7 @@ function e($value)
                     <div>
 
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">
-                            Email / NTA (Internal)
+                            Email / No MKP
                         </label>
 
                         <div class="relative">
@@ -720,10 +722,16 @@ function e($value)
                             <input
                                 type="password"
                                 name="password"
+                                id="login-password"
                                 required
                                 autocomplete="current-password"
                                 placeholder="••••••••"
-                                class="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition bg-slate-50 focus:bg-white">
+                                class="w-full pl-10 pr-10 py-3 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition bg-slate-50 focus:bg-white">
+
+                            <!-- Tombol Ikon Mata Login -->
+                            <button type="button" onclick="toggleLoginPassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-blue-500 transition-colors focus:outline-none">
+                                <i id="login-eye-icon" class="fas fa-eye"></i>
+                            </button>
 
                         </div>
 
@@ -904,20 +912,26 @@ function e($value)
 
                     <!-- PASSWORD -->
                     <div>
-
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">
                             Password (Min. 6 Karakter)
                         </label>
-
-                        <input
-                            type="password"
-                            name="password"
-                            required
-                            minlength="6"
-                            autocomplete="new-password"
-                            placeholder="••••••••••"
-                            class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none transition bg-slate-50 focus:bg-white">
-
+                        
+                        <div class="relative">
+                            <input
+                                type="password"
+                                name="password"
+                                id="password-input"
+                                required
+                                minlength="6"
+                                autocomplete="new-password"
+                                placeholder="••••••••••"
+                                class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none transition bg-slate-50 focus:bg-white pr-10">
+                            
+                            <!-- Tombol Ikon Mata Daftar -->
+                            <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-blue-500 transition-colors focus:outline-none">
+                                <i id="eye-icon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- BUTTON DAFTAR -->
@@ -951,8 +965,39 @@ function e($value)
 
     <!-- JAVASCRIPT -->
     <script>
-        function toggleInternalField(isInternal) {
+        // Fungsi Ikon Mata untuk Form Login
+        function toggleLoginPassword() {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('login-eye-icon');
 
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Fungsi Ikon Mata untuk Form Daftar
+        function togglePassword() {
+            const input = document.getElementById('password-input');
+            const icon = document.getElementById('eye-icon');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function toggleInternalField(isInternal) {
             const fieldInternal = document.getElementById('field-internal');
             const inputNta = document.getElementById('input-nta');
             const inputDivisi = document.getElementById('input-divisi');
@@ -962,22 +1007,15 @@ function e($value)
             }
 
             if (isInternal) {
-
                 fieldInternal.classList.remove('hidden');
-
                 inputNta.setAttribute('required', 'required');
                 inputDivisi.setAttribute('required', 'required');
-
             } else {
-
                 fieldInternal.classList.add('hidden');
-
                 inputNta.removeAttribute('required');
                 inputDivisi.removeAttribute('required');
-
                 inputNta.value = '';
                 inputDivisi.value = '';
-
             }
         }
     </script>
